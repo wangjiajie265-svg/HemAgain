@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HemAgain · 双面绣续针</title>
+    <style>
+      /* design.css */
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="3.1">
+              <path d="M22 22Q-3 19 7 7T22 22Q25-3 37 7T22 22Q47 25 37 37T22 22Q19 47 7 37T22 22Z" />
+              <path d="M2 22H42M22 2V42" stroke-width="1.5" />
+            </g>
+            <circle r="4" cx="22" cy="22" fill="#c96044" /></svg
+          >HemAgain<span>双面绣续针</span>
+        </div>
+        <div class="actions">
+          <button id="help">用法</button><button id="load">打开<span>记录</span></button
+          ><button id="save">保存<span>记录</span></button><button id="print" class="dark">打印针谱</button
+          ><input id="file" type="file" accept=".json" hidden />
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <small><i></i> DOUBLE RUNNING STITCH</small>
+          <h1 id="title">燕尾蝶</h1>
+        </div>
+        <div class="filters">
+          <select id="pattern" aria-label="更换练习图">
+            <option value="0">燕尾蝶 · 练习图</option>
+            <option value="1">郁金香 · 练习图</option>
+            <option value="2">雪花结 · 练习图</option>
+            <option value="-1" disabled>我的图样</option></select
+          ><button id="design">＋ 自绘图样</button>
+        </div>
+      </div>
+      <section class="layout">
+        <div class="frame">
+          <div class="top">
+            <div class="seg"><button id="front">正面</button><button id="back">背面 · 镜像</button></div>
+            <div id="colors" aria-label="绣线颜色"></div>
+            <button class="ghost" id="preview">查看成品</button>
+          </div>
+          <div class="loom">
+            <canvas
+              id="cloth"
+              width="1800"
+              height="1464"
+              aria-label="绣布与记录的针迹，点击相邻的孔位可记录下一针"
+            ></canvas>
+          </div>
+          <div id="legend">
+            <label><input type="checkbox" id="flip" />自动翻面</label><span class="done">已绣</span
+            ><span class="todo">待绣</span><span class="err">需拆针迹</span
+            ><span class="needle">当前针位</span>
+          </div>
+        </div>
+        <aside>
+          <div class="card" id="advice">
+            <div class="line"><small>续针检查</small><span id="mode"></span></div>
+            <h2 id="headline"></h2>
+            <p id="why"></p>
+            <div id="progress"></div>
+            <div class="line" id="counts"></div>
+            <button id="primary" class="dark wide"></button>
+            <div class="actions">
+              <button id="undo">退一针</button><button id="restart">从头记录</button
+              ><button id="redo">恢复练习</button>
+            </div>
+          </div>
+          <div class="card" id="choices">
+            <div class="line">
+              <h3 id="current"></h3>
+              <button id="view" class="ghost">完整针序 ↗</button>
+            </div>
+            <div id="moves"></div>
+            <p id="tip"></p>
+          </div>
+          <div class="card" id="past">
+            <div class="line">
+              <h3>最近针迹</h3>
+              <button class="ghost" id="unpick">拆针顺序 ↗</button><span id="last"></span>
+            </div>
+            <div id="history"></div>
+          </div>
+          <div class="card" id="editing" hidden>
+            <h2>绘制图样</h2>
+            <p>点一个孔作为起点，再连续点相邻孔。重复走过同一段线即可擦除。点击已选孔结束这一笔。</p>
+            <div class="actions">
+              <button id="new">清空草图</button><button id="penUndo">撤销</button
+              ><button id="cancel">取消</button>
+            </div>
+            <label>起针孔<select id="start"></select></label>
+            <p id="warning"></p>
+            <button id="accept" class="dark wide">使用图样并从头记录</button>
+          </div>
+        </aside>
+      </section>
+      <div class="foot">
+        <span>HemAgain　/　01　 ·　 本地工作台</span><span>单线 · 每段正反面各一次 · 首尾同孔</span>
+      </div>
+    </main>
+    <dialog id="about">
+      <div class="line">
+        <h3>在绣到一半时找回针路</h3>
+        <button class="close">关闭</button>
+      </div>
+      <p>
+        双面绣要求一根线连续走完整个图样，每段线正面、背面各绣一次。从正面起针，逐针交替，回到起点收针。正背面同一段线可以同向走。
+      </p>
+      <p>
+        三个练习图都故意留下了一次错针。朱红线表示从第一处无法继续完成的位置开始，需要按倒序拆掉的针迹。虚线是尚未完成的部分。翻到背面时左右镜像，孔位编号始终对应正面。
+      </p>
+      <p>
+        自己的作品可以点「自绘图样」。一段线连接一对相邻孔，斜向交叉不算连接。设定起针孔后，在布面依次点击已落过的孔，或按右侧建议继续。正反面由针数决定，查看哪一面不会改变落针顺序。
+      </p>
+      <p>
+        若要复盘误针，可以继续记录图样外的相邻针。程序只考虑从末尾拆回，不能移动中间已经绣好的线。保存记录会下载
+        JSON，关闭前请保存。
+      </p>
+    </dialog>
+    <dialog id="sequence">
+      <div class="line">
+        <h3 id="listTitle">修复后的完整针序</h3>
+        <button class="close">关闭</button>
+      </div>
+      <p id="summary"></p>
+      <div id="list"></div>
+    </dialog>
+    <dialog id="printChoice">
+      <div class="line">
+        <h3>选择打印范围</h3>
+        <button class="close">取消</button>
+      </div>
+      <p>两种针谱都包含正面图样和必要的拆针顺序。只打印待绣部分可以省下已经完成的页面。</p>
+      <div class="actions">
+        <button id="allSteps">全部针序</button><button id="remaining" class="dark">仅待绣部分</button>
+      </div>
+    </dialog>
+    <dialog id="confirm">
+      <h3>替换当前记录？</h3>
+      <p>未保存的针迹会被替换。可先下载当前记录。</p>
+      <div class="actions">
+        <button class="close">取消</button><button id="backup">保存记录</button
+        ><button id="replace" class="dark">替换</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <div id="paper"></div>
+    <script>
+      /* core.js */
+    </script>
+    <script>
+      /* app.js */
+    </script>
+  </body>
+</html>
